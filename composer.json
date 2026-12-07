@@ -1,0 +1,12 @@
+{
+    "name": "lukasz/personal-budget",
+    "description": "\"A PHP application for control personal budget\"",
+    "type": "project",
+    "require": {},
+    "autoload": {
+        "psr-4": {
+            "Framework\\": "src/Framework",
+            "App\\": "src/App"
+        }
+    }
+}

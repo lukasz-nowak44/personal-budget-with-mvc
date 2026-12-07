@@ -1,0 +1,296 @@
+body {
+  background-image: url(/assets/images/climpek.png);
+  background-color: var(--primary);
+  color: var(--text);
+  font-size: 1rem;
+  font-family: "Quicksand", sans-serif;
+  font-weight: 600;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 100dvh;
+  margin: 0;
+}
+
+nav {
+  background-color: var(--accent);
+  width: 100%;
+}
+
+.nav-link {
+  text-decoration: none;
+  color: var(--lighter-primary) !important;
+  margin-left: 1rem;
+}
+
+.nav-link:focus-visible {
+  outline: 3px solid var(--text);
+  outline-offset: 3px; 
+}
+
+.nav-link:hover{
+  color: var(--text) !important;
+}
+
+.nav-link.active {
+  background-color: var(--button);
+  border-radius: 5px;
+  width: fit-content;
+}
+
+.nav-link.active:hover {
+  color: var(--lighter-primary) !important;
+}
+
+.username-navbar {
+  color: var(--secondary) !important;
+}
+
+.username {
+  color: var(--button);
+}
+
+.logo {
+  width: 4rem;
+  margin-left: 0.75rem;
+}
+
+h1 {
+  font-size: clamp(2rem, 1.2rem + 4vw, 3rem);
+  font-weight: 800;
+}
+
+.home {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  grid-template-rows: 1fr auto;
+  gap: var(--gaps);
+  justify-content: center;
+  align-items: center;
+  padding: 5%;
+}
+
+.photo {
+  grid-row: span 2;
+}
+
+.options {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: repeat(2,1fr);
+  gap: var(--gaps);
+}
+
+.card {
+  text-decoration: none;
+  color: var(--accent);
+  text-align: center;
+  font-weight: 800; 
+  max-width: 10rem;
+  box-shadow: var(--shadow-cards);
+  opacity: 0.85;
+}
+
+.card:hover, .card:focus-visible {
+  opacity: 1;
+  outline: 1px solid var(--text);
+  outline-offset: 1px;
+  color: var(--text);
+}
+
+.card-text {
+  font-size: 0.9rem;
+}
+
+.periods > li::marker {
+  content: "➥ ";
+}
+
+.field-income, .field-expense {
+  margin: calc(1rem + 2dvh) 0;
+}
+
+.transaction-added {
+  color: var(--accent);
+}
+
+.transaction-error {
+  color: var(--button);
+}
+
+label:has(input[name="category"]) {
+  margin-right: 1rem;
+}
+
+input[name="category"] {
+  margin-right: 0.2rem;
+}
+
+.add, .cancel {
+  min-width: 10rem;
+}
+
+.add, .save {
+  background-color: var(--accent);
+  border: none;  
+}
+
+.cancel, .close  {
+  background-color: var(--button);
+  border: none;
+}
+
+.main-income, .main-expense {
+  background-color: var(--lighter-primary);
+  padding: 2rem;
+  border: var(--border-form);
+}
+
+.modal-title {
+  font-size: 1.5rem;
+}
+
+.table-title {
+  font-size: 1.2rem;
+  font-weight: 900;
+}
+
+table th, td{
+  border: 1px solid var(--text);
+}
+
+th, tr > td:first-child {
+  text-align: center;
+}
+
+td {
+  font-weight: 500;
+}
+
+td .btn {
+  display: flex;
+  margin-left: auto;
+  margin-right: auto;
+  padding: 0.2rem;
+}
+
+.category-income + td, .category-income + td + td,
+.category-expense + td, .category-expense + td + td {
+  text-align: right;
+  padding-right: 0.2rem;
+}
+
+.details {
+  width: 100%;
+  text-align: center;
+}
+
+.details .amount {
+  text-align: right;
+} 
+
+.change-range {
+  font-size: 0.8rem;
+  padding: 0.2rem !important;
+  background-color: var(--accent);
+  box-shadow: var(--shadow-button);
+}
+
+.no-data {
+  text-align: center;
+  margin-top: 1.5rem;
+}
+
+footer {
+  display: flex;
+  justify-content: center;
+  background-color: var(--accent);
+  color: var(--lighter-primary);
+  padding: 0.5rem;
+}
+
+.verdict {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-weight: 900;
+  font-size: 1.2rem;
+  color: var(--lighter-primary);
+  padding: 1rem;
+  border-radius: 5px;
+  margin-top: 2rem;
+  margin-bottom: 3rem;
+  box-shadow: var(--shadow-button);
+}
+
+.verdict > * {
+  margin-bottom: 0;
+}
+
+.summary {
+  background-color: var(--lighter-primary);
+  border: var(--border-form);
+  padding: 1.5rem;
+  margin-bottom: 2rem;
+}
+
+.chart-header {
+  font-weight: 900;
+  text-align: center;
+  font-style: oblique;
+}
+
+.btn:hover, .btn:focus-visible {
+  background-color: var(--text);
+  color: var(--primary);
+}
+
+.btn:focus-visible {
+  outline: 3px solid var(--text);
+  outline-offset: 3px;
+}
+
+table .btn:hover, table .btn:focus-visible {
+  background-color: inherit;
+  transform: scale(1.5);
+}
+
+table .btn:focus-visible {
+  outline: 3px solid var(--text);
+  outline-offset: 3px;
+}
+
+/* temporary */
+.construction {
+  max-height: 40rem;
+}
+
+@media (max-width: 61.9375rem) {
+
+  .home {
+    grid-template-columns: 1fr;
+    place-items: center;
+  }
+
+  .photo {
+    order: 1;
+  }
+
+}
+
+@media (max-width: 35.9375rem ) {
+
+  .options {
+     grid-template-columns: repeat(2, 1fr);
+  }    
+
+}
+
+@media (max-width: 31.75rem) {
+
+  .category-income, .category-expense {
+    word-break: break-all;
+  } 
+
+}
