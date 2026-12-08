@@ -35,4 +35,8 @@ class App {
     $this->router->dispatch($path, $method, $this->container);
   }
 
+  public function addMiddleware (string $middleware) {
+    $this->router->addMiddleware($middleware);
+  }
+
 }
