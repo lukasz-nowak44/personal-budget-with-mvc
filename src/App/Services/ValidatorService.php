@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace App\Services;
 
 use Framework\Validator;
-use Framework\Rules\{RequiredRule};
+use Framework\Rules\{RequiredRule, EmailRule, MinRule};
 
 class ValidatorService {
   private Validator $validator;
@@ -15,14 +15,16 @@ class ValidatorService {
     $this->validator = new Validator();
 
     $this->validator->add("required", new RequiredRule());
+    $this->validator->add("email", new EmailRule());
+    $this->validator->add("min", new MinRule());
   }
 
   public function validateRegister(array $formData)
   {
     $this->validator->validate($formData, [
-      'username' => ['required'],
-      'email' => ['required'],
-      'password' => ['required'],
+      'username' => ['required', 'min:5'],
+      'email' => ['required', 'email'],
+      'password' => ['required', 'min:5'],
       'repeat_password' => ['required'],
       'agreement' => ['required']
     ]);
