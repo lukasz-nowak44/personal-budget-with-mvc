@@ -3,12 +3,15 @@
 declare(strict_types=1);
 
 require __DIR__ . "/../../vendor/autoload.php";
+require __DIR__ . '/functions.php';
 
-use App\Controllers\HomeController;
 use Framework\App;
+use App\config\Paths;
 
-$app = new App();
+use function App\config\registerRoutes;
 
-$app->get('/', [HomeController::class, 'home']);
+$app = new App(Paths::SOURCE . "app/container-definitions.php");
+
+registerRoutes($app);
 
 return $app;
