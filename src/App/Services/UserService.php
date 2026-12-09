@@ -18,7 +18,7 @@ class UserService
     $emailCount = $this->db->query(
       "SELECT COUNT(*) FROM users WHERE email = :email",
       [
-        'email'
+        'email' => $email
       ]
     )->count();
 
@@ -32,7 +32,7 @@ class UserService
     $password = password_hash($formData['password'], PASSWORD_DEFAULT);
 
     $this->db->query(
-      "INSERT INTO users (username, password, email) VALUES (:username, :password, :email)",
+      "INSERT INTO users (username, password, email) VALUES (:username, :password, :email);",
       [
         'username' => $formData['username'],
         'password' => $password,
