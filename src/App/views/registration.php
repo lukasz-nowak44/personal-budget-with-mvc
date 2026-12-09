@@ -120,7 +120,7 @@
 
         </form>
 
-        <a href="index.php">⤆ Return  for signing in</a>
+        <a href="/login">⤆ Return  for signing in</a>
 
       </main>
 

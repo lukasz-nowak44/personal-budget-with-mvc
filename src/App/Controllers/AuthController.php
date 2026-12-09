@@ -20,4 +20,12 @@ class AuthController {
     $this->validatorService->validateRegister($_POST);
   }
 
+  public function loginView() {
+    echo $this->view->render("index.php");
+  }
+
+  public function login() {
+    $this->validatorService->validateRegister($_POST);
+  }
+
 }

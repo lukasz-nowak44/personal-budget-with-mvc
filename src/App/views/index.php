@@ -3,7 +3,7 @@
 
 <?php
 
-  include $this->resolve("partials/_head.php"); 
+  include $this->resolve("partials/_head-welcome-page.php"); 
 
 ?>
 
@@ -36,16 +36,22 @@
 
             <h2>Do you already have an account?</h2>
 
-            <form class="pb-3" action="sign-in.php" method="post" novalidate>
+            <form class="pb-3" method="post" novalidate>
 
             <div class="wrapper">
 
               <div class="field">
                 <label for="login" class="visually-hidden">Username</label>
                 <img src="assets/icons/user.svg" alt="">
-                <input id="login" type="text" name="username" placeholder="username"
+                <input id="login" type="text" name="username" value="<?php echo e($oldFormData['username'] ?? '') ?>"placeholder="username"
                         autocomplete="username" required aria-describedby="username-error">             
               </div>
+
+              <?php if (array_key_exists('username', $errors)) : ?>
+                <p id="username-error" class="error" aria-live="polite">
+                  <?php echo e($errors['username'][0]); ?>
+                </p>
+              <?php endif; ?>
 
               <p id="username-error" class="error" aria-live="polite"></p>         
 
@@ -60,6 +66,12 @@
                       autocomplete="current-password" required aria-describedby="password-error">             
             </div>
 
+            <?php if (array_key_exists('password', $errors)) : ?>
+                <p id="password-error" class="error" aria-live="polite">
+                  <?php echo e($errors['password'][0]); ?>
+                </p>
+            <?php endif; ?>
+
             <p id="password-error" class="error" aria-live="polite">
 
             </p>
@@ -72,7 +84,7 @@
 
            <h2> Do you want to start controlling your own budget?</h2>
 
-           <a href="./registration.php" class="btn btn-lg btn-secondary">Sign up</a>
+           <a href="./register" class="btn btn-lg btn-secondary">Sign up</a>
 
          </section>
 
@@ -84,9 +96,11 @@
 
   </div>
 
-  <footer>
-    <small>® Personal Budget 2026.</small>
-  </footer>
+<?php
+
+  include $this->resolve("partials/_footer.php"); 
+
+?>
 
   <script src="./errors-display.js"></script>
 
