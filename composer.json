@@ -2,7 +2,9 @@
     "name": "lukasz/personal-budget",
     "description": "\"A PHP application for control personal budget\"",
     "type": "project",
-    "require": {},
+    "require": {
+        "vlucas/phpdotenv": "^5.8"
+    },
     "autoload": {
         "psr-4": {
             "Framework\\": "src/Framework",
@@ -12,5 +14,8 @@
             "src/App/Config/Routes.php",
             "src/App/Config/Middleware.php"
         ]
+    },
+    "scripts": {
+        "personal-budget-mvc": "php cli.php"
     }
 }
