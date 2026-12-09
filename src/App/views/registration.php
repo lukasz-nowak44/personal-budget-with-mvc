@@ -29,7 +29,7 @@
             <div class="field">
               <label for="login" class="visually-hidden">Username</label>
               <img src="assets/icons/user.svg" alt="">
-              <input id="login" type="text" name="username" placeholder="username"
+              <input id="login" type="text" name="username" value="<?php echo e($oldFormData['username'] ?? '') ?>" placeholder="username"
                 autocomplete="username" required aria-describedby="username-error">
             </div>  
 
@@ -49,7 +49,7 @@
             <div class="field">
               <label for="email" class="visually-hidden">Email</label>
               <img src="assets/icons/at.svg" alt="">
-              <input id="email" type="email" name="email" placeholder="email"
+              <input id="email" type="email" name="email" value="<?php echo e($oldFormData['email'] ?? '') ?>"placeholder="email"
                 autocomplete="email" required aria-describedby="email-error">
             </div>
 
@@ -101,7 +101,7 @@
           <div class="wrapper">
 
             <div class="form-check">
-              <label class="form-check-label pb-3" for="agreement"><input class="form-check-input me-2" type="checkbox" name="agreement" id="agreement" aria-describedby="agreement-error" required>
+              <label class="form-check-label pb-3" for="agreement"><input class="form-check-input me-2" type="checkbox" name="agreement" id="agreement" aria-describedby="agreement-error" <?php echo $oldFormData['agreement'] ?? false ? 'checked' : '' ?> required>
                 <small>If you want to use our application you need to approve our <a href="./terms.php">terms and conditions</a></small>
               </label>
             </div>
