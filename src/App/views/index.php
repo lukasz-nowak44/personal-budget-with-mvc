@@ -36,7 +36,8 @@
 
             <h2>Do you already have an account?</h2>
 
-            <form class="pb-3" method="post" novalidate>
+            <form class="pb-3" action="/login" method="post" novalidate>
+              <?php include $this->resolve('partials/_csrf.php'); ?>
 
             <div class="wrapper">
 

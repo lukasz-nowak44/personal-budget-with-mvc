@@ -22,7 +22,9 @@
 
       <main class="col-md-8 col-lg-6">
 
-        <form class="pb-3" method="post" novalidate>
+        <form class="pb-3" action="/register" method="post" novalidate>
+
+          <?php include $this->resolve('partials/_csrf.php'); ?>
 
           <div class="wrapper">
 

@@ -30,4 +30,12 @@ class ValidatorService {
       'agreement' => ['required']
     ]);
   }
+
+  public function validateLogin(array $formData)
+  {
+    $this->validator->validate($formData, [
+      'username' => ['required'],
+      'password' => ['required']
+    ]);
+  }
 }

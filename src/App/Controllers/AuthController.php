@@ -18,6 +18,12 @@ class AuthController {
 
   public function register() {
     $this->validatorService->validateRegister($_POST);
+
+    $this->userService->isEmailTaken($_POST['email']);
+
+    $this->userService->create($_POST);
+
+    redirectTo('/');
   }
 
   public function loginView() {
@@ -25,7 +31,18 @@ class AuthController {
   }
 
   public function login() {
-    $this->validatorService->validateRegister($_POST);
+    $this->validatorService->validateLogin($_POST);
+
+    $this->userService->login($_POST);
+
+    redirectTo('/');
+  }
+
+  public function logout()
+  {
+    $this->userService->logout();
+
+    redirectTo('/login');
   }
 
 }
