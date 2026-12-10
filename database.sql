@@ -9,21 +9,30 @@ CREATE TABLE IF NOT EXISTS users(
 
 CREATE TABLE IF NOT EXISTS incomes_category_default(
   id bigint(20) unsigned NOT NULL AUTO_INCREMENT,
-  name varchar(255) NOT NULL,
+  name varchar(255) NOT NULL UNIQUE,
   PRIMARY KEY(id)
 );
+
+INSERT IGNORE INTO incomes_category_default (name) VALUES
+("Paycheck"), ("Investments"), ("Passive income"), ("Another"); 
 
 CREATE TABLE IF NOT EXISTS expenses_category_default(
   id bigint(20) unsigned NOT NULL AUTO_INCREMENT,
-  name varchar(255) NOT NULL,
+  name varchar(255) NOT NULL UNIQUE,
   PRIMARY KEY(id)
 );
 
+INSERT IGNORE INTO expenses_category_default (name) VALUES 
+("Food"), ("Fuel"), ("City transport"), ("Taxi"), ("Fun"), ("Health"), ("Clothes"), ("Hygiene"), ("Kids"), ("Recreation"), ("Travel"), ("Savings"), ("For pension"), ("Debt repayment"), ("Presents"), ("Another");
+
 CREATE TABLE IF NOT EXISTS payment_methods_default(
   id bigint(20) unsigned NOT NULL AUTO_INCREMENT,
-  name varchar(255) NOT NULL,
+  name varchar(255) NOT NULL UNIQUE,
   PRIMARY KEY(id)
 );
+
+INSERT IGNORE INTO payment_methods_default (name) VALUES
+("Debit card"), ("Cash"), ("Credit card");
 
 CREATE TABLE IF NOT EXISTS incomes_category_assigned_to_users(
   id bigint(20) unsigned NOT NULL AUTO_INCREMENT,
