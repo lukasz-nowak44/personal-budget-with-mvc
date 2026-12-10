@@ -22,7 +22,7 @@ END;
 
   echo '</li>';
   echo '<li class="nav-item">';
-  echo '<a class="nav-link'.(isset($_SESSION['income_active']) ? ' active' : '').'" href="/transaction">Add income</a>';
+  echo '<a class="nav-link'.(isset($_SESSION['income_active']) ? ' active' : '').'" href="/transaction?transaction=income">Add income</a>';
   echo '</li>'; 
   echo '<li class="nav-item">';
   echo '<a class="nav-link'.(isset($_SESSION['expense_active']) ? ' active' : '').'" href="/transaction?transaction=expense">Add expense</a>';

@@ -1,9 +1,9 @@
-<!-- <?php
+<?php
 
   $transaction = $_GET['transaction'] ?? '';
    
   if (!in_array($transaction, ['income', 'expense'], true)) {
-      header('Location: home.php');
+      redirectTo("/");
       exit();
   }
 
@@ -18,57 +18,57 @@
 
     foreach ($types_of_options as $type) {
 
-      $sql_user_categories = "SELECT id,name FROM ".$type."_assigned_to_users WHERE user_id=:user_id";
-      $load_categories = $db->prepare($sql_user_categories);
-      $load_categories->bindValue(":user_id", $user_id, PDO::PARAM_INT);
-      $load_categories->execute();
+      // $sql_user_categories = "SELECT id,name FROM ".$type."_assigned_to_users WHERE user_id=:user_id";
+      // $load_categories = $db->prepare($sql_user_categories);
+      // $load_categories->bindValue(":user_id", $user_id, PDO::PARAM_INT);
+      // $load_categories->execute();
 
-      if ($type === 'expenses_category') {
+      // if ($type === 'expenses_category') {
       
-        $expenses_category = $load_categories->fetchAll();
-        if (empty($expenses_category)) {
+      //   $expenses_category = $load_categories->fetchAll();
+      //   if (empty($expenses_category)) {
 
-          $_SESSION['categories_error'] = "You don't have any expense categories. Add at least one.";
-          header('Location: settings.php');
-          exit();
+      //     $_SESSION['categories_error'] = "You don't have any expense categories. Add at least one.";
+      //     header('Location: settings.php');
+      //     exit();
           
-        }
+      //   }
 
-      } else {
+      // } else {
 
-        $payment_methods = $load_categories->fetchAll(); 
-        if (empty($payment_methods)) {
+      //   $payment_methods = $load_categories->fetchAll(); 
+      //   if (empty($payment_methods)) {
 
-          $_SESSION['categories_error'] = "You don't have any payment methods. Add at least one.";
-          header('Location: settings.php');
-          exit();
+      //     $_SESSION['categories_error'] = "You don't have any payment methods. Add at least one.";
+      //     header('Location: settings.php');
+      //     exit();
           
-        }
+      //   }
 
-      } 
+      // } 
       
-    }
+    // }
     
-  } else {
+  // } else {
 
-    $sql_user_categories = "SELECT id,name FROM incomes_category_assigned_to_users WHERE user_id=:user_id";
-    $load_categories = $db->prepare($sql_user_categories);	
-    $load_categories->bindValue(":user_id", $user_id, PDO::PARAM_INT);	
-    $load_categories->execute();
+    // $sql_user_categories = "SELECT id,name FROM incomes_category_assigned_to_users WHERE user_id=:user_id";
+    // $load_categories = $db->prepare($sql_user_categories);	
+    // $load_categories->bindValue(":user_id", $user_id, PDO::PARAM_INT);	
+    // $load_categories->execute();
 
-    $user_categories = $load_categories->fetchAll();
+    // $user_categories = $load_categories->fetchAll();
 
-    if (empty($user_categories)) {
+    // if (empty($user_categories)) {
 
-      $_SESSION['categories_error'] = "You don't have any income categories. Add at least one.";
-      header('Location: settings.php');
-      exit();
+    //   $_SESSION['categories_error'] = "You don't have any income categories. Add at least one.";
+    //   header('Location: settings.php');
+    //   exit();
       
-    }
+   }
     
   }
 
-?> -->
+?>
 
 <!DOCTYPE html>
 <html lang="en">
@@ -89,7 +89,7 @@
 
   $_SESSION[$active_transaction] = true;
 
-  require_once 'navbar.php';
+  include $this->resolve("partials/_navbar.php"); 
 
 ?>
 
@@ -299,7 +299,7 @@
 
 <?php
 
-  require_once 'footer.php';
+  include $this->resolve("partials/_footer.php"); 
 
 ?>
 
@@ -312,16 +312,4 @@
 </body>
 </html>
 
-        
-
-
-
     
-
-
-
-
-
-
-
-?>
