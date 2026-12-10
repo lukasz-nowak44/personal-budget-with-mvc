@@ -23,7 +23,7 @@ class UserService
     )->count();
 
     if ($emailCount > 0) {
-      throw new ValidationException(['email' => 'Email taken']);
+      throw new ValidationException(['email' => ['Email taken']]);
     }
   }
 
@@ -47,8 +47,8 @@ class UserService
 
   public function login(array $formData)
   {
-    $user = $this->db->query("SELECT * FROM users WHERE email = :email", [
-      'email' => $formData['email']
+    $user = $this->db->query("SELECT * FROM users WHERE username = :username", [
+      'username' => $formData['username']
     ])->find();
 
     $passwordMatch = password_verify($formData['password'], $user['password'] ?? '');
