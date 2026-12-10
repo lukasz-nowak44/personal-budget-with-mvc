@@ -5,16 +5,19 @@ declare(strict_types=1);
 namespace App\Controllers;
 
 use Framework\TemplateEngine;
+use App\Services\TransactionService;
 
 class TransactionController {
 
-  public function __construct(private TemplateEngine $view) 
+  public function __construct(private TemplateEngine $view, private TransactionService $transactionService) 
   {   
   }
 
   public function transactionView()
   {
-    echo $this->view->render('transaction.php');
+    $categories = $this->transactionService->getUserCategories();
+
+    echo $this->view->render('transaction.php', ['categories' => $categories]);
   }
 
   public function balanceView()
@@ -26,5 +29,7 @@ class TransactionController {
   {
     echo $this->view->render('settings.php');
   }
+
+  
 
 }

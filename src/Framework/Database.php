@@ -70,4 +70,9 @@ class Database
     return $this->connection->rollBack();
   }
 
+  public function findAll()
+  {
+    return $this->stmt->fetchAll();
+  }
+
 }

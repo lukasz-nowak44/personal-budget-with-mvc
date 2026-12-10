@@ -1,72 +1,6 @@
 <?php
 
   $transaction = $_GET['transaction'] ?? '';
-   
-  if (!in_array($transaction, ['income', 'expense'], true)) {
-      redirectTo("/");
-      exit();
-  }
-
-  $_SESSION['transaction'] = $transaction;
-  $user_id = $_SESSION['user'];
-  $types_of_options = ['expenses_category','payment_methods']; 
-  $user_categories = []; 
-  $expenses_category = []; 
-  $payment_methods = [];
-
-  if ($transaction === 'expense') {
-
-    foreach ($types_of_options as $type) {
-
-      // $sql_user_categories = "SELECT id,name FROM ".$type."_assigned_to_users WHERE user_id=:user_id";
-      // $load_categories = $db->prepare($sql_user_categories);
-      // $load_categories->bindValue(":user_id", $user_id, PDO::PARAM_INT);
-      // $load_categories->execute();
-
-      // if ($type === 'expenses_category') {
-      
-      //   $expenses_category = $load_categories->fetchAll();
-      //   if (empty($expenses_category)) {
-
-      //     $_SESSION['categories_error'] = "You don't have any expense categories. Add at least one.";
-      //     header('Location: settings.php');
-      //     exit();
-          
-      //   }
-
-      // } else {
-
-      //   $payment_methods = $load_categories->fetchAll(); 
-      //   if (empty($payment_methods)) {
-
-      //     $_SESSION['categories_error'] = "You don't have any payment methods. Add at least one.";
-      //     header('Location: settings.php');
-      //     exit();
-          
-      //   }
-
-      // } 
-      
-    // }
-    
-  // } else {
-
-    // $sql_user_categories = "SELECT id,name FROM incomes_category_assigned_to_users WHERE user_id=:user_id";
-    // $load_categories = $db->prepare($sql_user_categories);	
-    // $load_categories->bindValue(":user_id", $user_id, PDO::PARAM_INT);	
-    // $load_categories->execute();
-
-    // $user_categories = $load_categories->fetchAll();
-
-    // if (empty($user_categories)) {
-
-    //   $_SESSION['categories_error'] = "You don't have any income categories. Add at least one.";
-    //   header('Location: settings.php');
-    //   exit();
-      
-   }
-    
-  }
 
 ?>
 
@@ -111,30 +45,22 @@
 ?>
 
       <label for="amount">Amount:</label>
-      <input id="amount" type="number" name="amount" <?= isset($_SESSION['given_amount']) ? 'value="'.e($_SESSION['given_amount']).'"' : '' ?> required>
+      <input id="amount" type="number" name="amount" required>
 
     </div>
     
 <?php
-
-  if (isset($_SESSION['given_amount'])) {
-    unset($_SESSION['given_amount']);
-  }
 
   echo '<div class="field-'.$transaction.'">';
 
 ?>
 
       <label for="date">Date:</label>
-      <input id="date" type="date" name="date" <?= isset($_SESSION['given_date']) ? 'value="'.e($_SESSION['given_date']).'"' : '' ?> required>
+      <input id="date" type="date" name="date" required>
 
     </div>
 
 <?php
-
-    if (isset($_SESSION['given_date'])) {
-      unset($_SESSION['given_date']);
-    }
 
     echo '<div class="field-'.$transaction.'">';
 
@@ -144,7 +70,7 @@
       echo '<legend>Category:</legend>';
       $isItFirstCategory = true;
 
-      foreach ($user_categories as $category) {
+      foreach ($categories as $category) {
 
         $checked_or_not = '';
         
@@ -168,17 +94,17 @@
 
       } 
       
-      if (isset($_SESSION['given_category'])) {
-        unset($_SESSION['given_category']);
-      }
+      // if (isset($_SESSION['given_category'])) {
+      //   unset($_SESSION['given_category']);
+      // }
 
       echo '</fieldset>';
 
     } else {
 
-      foreach ($types_of_options as $type) {
+      foreach ($categories as $key => $type) {
 
-        if ($type === 'expenses_category') {
+        if ($key === 'expense_categories') {
 
           echo '<fieldset form="expense"><legend>Category:</legend>';
 
@@ -190,9 +116,9 @@
 
         $isItFirstCategory = true;
 
-        $given_type_name = 'given_'.$type.'';
+        $given_type_name = 'given_'.$key.'';
 
-      foreach ($$type as $category) {
+        foreach ($categories[$key] as $category) {
 
         $checked_or_not = '';
         
@@ -212,13 +138,13 @@
           }
         }
 
-        echo '<label class="me-3"><input type="radio" name="'.$type.'" value="'.$category['id'].'" '.$checked_or_not.'>'.$category['name'].'</label>';
+        echo '<label class="me-3"><input type="radio" name="'.$key.'" value="'.$category['id'].'" '.$checked_or_not.'>'.$category['name'].'</label>';
 
       } 
     
-      if (isset($_SESSION[$given_type_name])) {
-        unset($_SESSION[$given_type_name]);
-      }
+      // if (isset($_SESSION[$given_type_name])) {
+      //   unset($_SESSION[$given_type_name]);
+      // }
 
       echo '</fieldset>';
 
@@ -235,14 +161,6 @@
         <textarea id="comment" name="comment" rows="2" cols="30" maxlength="45"><?= isset($_SESSION['given_comment']) ? htmlspecialchars($_SESSION['given_comment']) : '' ?></textarea>
 
       </div>
-
-<?php
-
-            if (isset($_SESSION['given_comment'])) {
-              unset($_SESSION['given_comment']);
-            }
-
-?>
 
             <div class="d-flex flex-column gap-3 flex-md-row justify-content-between">
               <button class="btn btn-primary cancel order-1 order-md-0" data-bs-toggle="modal" data-bs-target="#staticBackdrop" type="button">Cancel</button>
