@@ -4,7 +4,7 @@ echo<<<END
 
 <nav class="navbar navbar-expand-lg navbar-dark py-0">
 
-  <a class="navbar-brand" href="home.php"><img src="./assets/images/logo-light.png" class="logo" alt=""></a>
+  <a class="navbar-brand" href="/"><img src="./assets/images/logo-light.png" class="logo" alt=""></a>
 
   <button class="navbar-toggler me-3" type="button"        data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
 
@@ -18,14 +18,14 @@ echo<<<END
     <li class="nav-item">
 END;
   
-  echo '<a class="nav-link'.(isset($_SESSION['home_active']) ? ' active' : '').'" aria-current="page" href="home.php">Home</a>';
+  echo '<a class="nav-link'.(isset($_SESSION['home_active']) ? ' active' : '').'" aria-current="page" href="/">Home</a>';
 
   echo '</li>';
   echo '<li class="nav-item">';
-  echo '<a class="nav-link'.(isset($_SESSION['income_active']) ? ' active' : '').'" href="transaction.php?transaction=income">Add income</a>';
+  echo '<a class="nav-link'.(isset($_SESSION['income_active']) ? ' active' : '').'" href="/transaction">Add income</a>';
   echo '</li>'; 
   echo '<li class="nav-item">';
-  echo '<a class="nav-link'.(isset($_SESSION['expense_active']) ? ' active' : '').'" href="transaction.php?transaction=expense">Add expense</a>';
+  echo '<a class="nav-link'.(isset($_SESSION['expense_active']) ? ' active' : '').'" href="/transaction?transaction=expense">Add expense</a>';
   echo '</li>'; 
   echo '<li class="nav-item dropdown">';
 
@@ -42,7 +42,7 @@ END;
 
   echo '</li>'; 
   echo '<li class="nav-item">';
-  echo '<a class="nav-link'.(isset($_SESSION['settings_active']) ? ' active' : '').'" href="settings.php">Settings</a>';
+  echo '<a class="nav-link'.(isset($_SESSION['settings_active']) ? ' active' : '').'" href="/settings">Settings</a>';
   echo '</li>'; 
 
 echo<<<END
@@ -51,7 +51,7 @@ echo<<<END
     </li>
     <li class="nav-item">
 END;
-    echo '<a class="nav-link disabled username-navbar" href="">Logged as '. htmlspecialchars($_SESSION['logged_user_username']).'</a>';
+    echo '<a class="nav-link disabled username-navbar" href="">Logged as '. e($_SESSION['username']).'</a>';
        
     echo '</li></ul></div></nav>';
 
