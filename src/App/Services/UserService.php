@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace App\Services;
 
 use Framework\Database;
-use Framework\Exceptions\ValidationException;
+use Framework\Exceptions\{ValidationException, DatabaseTransactionException};
 
 class UserService
 {
@@ -31,18 +31,55 @@ class UserService
   {
     $password = password_hash($formData['password'], PASSWORD_DEFAULT);
 
-    $this->db->query(
-      "INSERT INTO users (username, password, email) VALUES (:username, :password, :email);",
+    try {
+
+      $this->db->beginTransaction();
+
+      $this->db->query(
+
+        "INSERT INTO users (username, password, email) VALUES (:username, :password, :email);",
+        [
+          'username' => $formData['username'],
+          'password' => $password,
+          'email' => $formData['email']
+        ]
+
+      );
+
+      $userId = $this->db->id();
+
+      foreach (['incomes', 'expenses'] as $t)
+      {
+        $this->db->query("INSERT INTO {$t}_category_assigned_to_users (name, user_id)
+        SELECT name, :user_id FROM {$t}_category_default", 
+        [
+          'user_id' => $userId
+        ]);
+      }
+      
+      $this->db->query("INSERT INTO payment_methods_assigned_to_users (name, user_id)
+      SELECT name, :user_id FROM payment_methods_default",
       [
-        'username' => $formData['username'],
-        'password' => $password,
-        'email' => $formData['email']
-      ]
-    );
+        'user_id' => $userId
+      ]);
+
+      $this->db->commit();
+
+    } catch (\Throwable $error) {
+
+      if($this->db->inTransaction()){
+        $this->db->rollBack();
+      }
+
+      throw new DatabaseTransactionException('Registration failed, try again later.');
+
+    }
 
     session_regenerate_id();
 
-    $_SESSION['user'] = $this->db->id();
+    $_SESSION['user'] = $userId;
+    $_SESSION['username'] = $formData['username'];
+
   }
 
   public function login(array $formData)
@@ -66,6 +103,7 @@ class UserService
   public function logout()
   {
     unset($_SESSION['user']);
+    unset($_SESSION['username']);
 
     session_regenerate_id();
   }

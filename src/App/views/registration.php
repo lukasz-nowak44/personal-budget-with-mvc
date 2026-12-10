@@ -120,6 +120,12 @@
 
           <button type="submit" class="btn btn-lg btn-primary">Sign up</button>
 
+          <?php if (array_key_exists('database', $errors)) : ?>
+            <p>
+            <?php echo e($errors['database'][0]); ?>
+            </p>
+          <?php endif; ?>
+
         </form>
 
         <a href="/login">⤆ Return  for signing in</a>

@@ -49,4 +49,25 @@ class Database
   public function id() {
     return $this->connection->lastInsertId();
   }
+
+  public function beginTransaction()
+  {
+    return $this->connection->beginTransaction();
+  }
+
+  public function commit() 
+  {
+    return $this->connection->commit();
+  }
+
+  public function inTransaction() 
+  {
+    return $this->connection->inTransaction();
+  }
+
+  public function rollBack() 
+  {
+    return $this->connection->rollBack();
+  }
+
 }

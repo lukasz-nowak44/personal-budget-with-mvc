@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace App\Middleware;
 
 use Framework\Contracts\MiddlewareInterface;
-use Framework\Exceptions\ValidationException;
+use Framework\Exceptions\{ValidationException, DatabaseTransactionException};
 
 class ValidationExceptionMiddleware implements MiddlewareInterface
 {
@@ -23,6 +23,11 @@ class ValidationExceptionMiddleware implements MiddlewareInterface
       $_SESSION['oldFormData'] = $_POST;
 
       $referer = $_SERVER['HTTP_REFERER'];
+      redirectTo($referer);
+    } catch (DatabaseTransactionException $e) {
+      $_SESSION['errors'] = ['database' => [$e->getMessage()]];
+
+      $referer = $_SERVER['HTTP_REFERER'] ?? '/';
       redirectTo($referer);
     }
   }
