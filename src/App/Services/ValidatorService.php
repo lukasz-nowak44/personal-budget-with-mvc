@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace App\Services;
 
 use Framework\Validator;
-use Framework\Rules\{RequiredRule, EmailRule, MinRule, MatchRule, LengthMaxRule, NumberRule, DateRule, AmountRangeRule};
+use Framework\Rules\{RequiredRule, EmailRule, MinRule, MatchRule, LengthMaxRule, NumberRule, DateRule, AmountRangeRule, DateRangeRule};
 
 class ValidatorService {
   private Validator $validator;
@@ -22,6 +22,7 @@ class ValidatorService {
     $this->validator->add("number", new NumberRule());
     $this->validator->add("date", new DateRule());
     $this->validator->add("amountRange", new AmountRangeRule());
+    $this->validator->add("dateRange", new DateRangeRule());
   }
 
   public function validateRegister(array $formData)
@@ -47,7 +48,7 @@ class ValidatorService {
   {
     $this->validator->validate($formData, [
       'amount' => ['number', 'amountRange:999999.99', 'required'],
-      'date' => ['required', 'date:Y-m-d'],
+      'date' => ['required', 'date:Y-m-d', 'dateRange:2020-01-01'],
       'comment' => ['lengthMax:255']
     ]);
   }

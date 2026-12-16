@@ -25,5 +25,4 @@ class AmountRangeRule implements RuleInterface
     return "The amount is out of allowed range (0.01 - {$params[0]})";
   }
 
-
 }
