@@ -103,9 +103,9 @@
 
 ?>
 
-  <script src="./errors-display.js"></script>
+  <script src="/assets/js/errors-display.js"></script>
 
-  <script src="index.js"></script>
+  <script src="/assets/js/index.js"></script>
   
 </body>
 </html>

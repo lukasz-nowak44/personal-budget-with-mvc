@@ -107,9 +107,9 @@
 
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
 
-  <script src="navbar.js"></script>
+  <script src="/assets/js/navbar.js"></script>
 
-  <script src="home-cards.js"></script>
+  <script src="/assets/js/home-cards.js"></script>
 
 </body>
 </html>

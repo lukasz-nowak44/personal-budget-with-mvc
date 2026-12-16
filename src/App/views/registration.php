@@ -142,9 +142,9 @@
 
 ?>
 
-  <script src="./errors-display.js"></script>
+  <script src="/assets/js/errors-display.js"></script>
 
-  <script src="registration.js"></script>
+  <script src="/assets/js/registration.js"></script>
 
 </body>
 </html>

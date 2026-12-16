@@ -311,9 +311,9 @@
 
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 
-  <script src="balance.js" defer></script>
+  <script src="/assets/js/balance.js" defer></script>
 
-  <script src="navbar.js"></script>
+  <script src="/assets/js/navbar.js"></script>
 
 </body>
 </html>
