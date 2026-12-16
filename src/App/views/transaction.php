@@ -1,8 +1,6 @@
-<!-- <?php
-
+<?php
   $transaction = $_GET['transaction'] ?? '';
-
-?> -->
+?>
 
 <!DOCTYPE html>
 <html lang="en">
@@ -48,34 +46,22 @@
 ?>
 
       <label for="amount">Amount:</label>
-      <input id="amount" type="number" name="amount" required>
+      <input id="amount" type="number" name="amount" value="<?php echo e($oldFormData['amount'] ?? '') ?>" required>
 
     </div>
     
 <?php
-
-    if (array_key_exists('amount', $errors)) : ?>
-                <p id="amount-error" class="error" aria-live="polite">
-                  <?php echo e($errors['amount'][0]); ?>
-                </p>
-    <?php endif; 
 
   echo '<div class="field-'.$transaction.'">';
 
 ?>
 
       <label for="date">Date:</label>
-      <input id="date" type="date" name="date" required>
+      <input id="date" type="date" name="date" value="<?php echo e($oldFormData['date'] ?? '') ?>" required>
 
     </div>
 
 <?php
-
-    if (array_key_exists('date', $errors)) : ?>
-                <p id="amount-error" class="error" aria-live="polite">
-                  <?php echo e($errors['date'][0]); ?>
-                </p>
-    <?php endif; 
 
     echo '<div class="field-'.$transaction.'">';
 
@@ -88,30 +74,21 @@
       foreach ($categories as $category) {
 
         $checked_or_not = '';
-        
-        if (isset($_SESSION['given_category'])) {
 
-          if ($_SESSION['given_category'] == $category['id']) {
+        if ($isItFirstCategory) {
+
+          $checked_or_not = 'checked';
+          $isItFirstCategory = false;
+
+        } elseif (isset($oldFormData['category']) && ($oldFormData['category'] == $category['id'])) {
 
             $checked_or_not = 'checked';
-        
-          }
-    
-        } else {
-
-          if ($isItFirstCategory) {
-            $checked_or_not = 'checked';
-            $isItFirstCategory = false;
-          }
-        }
+       
+        } 
         
         echo '<label><input type="radio" name="category" value="'.$category['id'].'" '.$checked_or_not.'>'.$category['name'].'</label>';
 
       } 
-      
-      // if (isset($_SESSION['given_category'])) {
-      //   unset($_SESSION['given_category']);
-      // }
 
       echo '</fieldset>';
 
@@ -131,47 +108,30 @@
 
         $isItFirstCategory = true;
 
-        $given_type_name = 'given_'.$key.'';
-
         foreach ($categories[$key] as $category) {
 
-        $checked_or_not = '';
-        
-        if (isset($_SESSION[$given_type_name])) {
-
-          if ($_SESSION[$given_type_name] == $category['id']) {
-
-            $checked_or_not = 'checked';
-        
-          }
-    
-        } else {
-
+          $checked_or_not = '';
+          
           if ($isItFirstCategory) {
+
             $checked_or_not = 'checked';
             $isItFirstCategory = false;
-          }
-        }
 
-        echo '<label class="me-3"><input type="radio" name="'.$key.'" value="'.$category['id'].'" '.$checked_or_not.'>'.$category['name'].'</label>';
+          } elseif (isset($oldFormData[$key]) && ($oldFormData[$key] == $category['id'])) {
 
-      } 
-    
-      // if (isset($_SESSION[$given_type_name])) {
-      //   unset($_SESSION[$given_type_name]);
-      // }
+            $checked_or_not = 'checked';
+        
+          } 
 
-      echo '</fieldset>';
+          echo '<label class="me-3"><input type="radio" name="'.$key.'" value="'.$category['id'].'" '.$checked_or_not.'>'.$category['name'].'</label>';
+
+        } 
+
+        echo '</fieldset>';
 
       }
 
     }
-
-    if (array_key_exists('category', $errors)) : ?>
-                <p id="amount-error" class="error" aria-live="polite">
-                  <?php echo e($errors['category'][0]); ?>
-                </p>
-    <?php endif; 
 
     echo '</div>';
     echo '<div class="field-'.$transaction.' d-flex flex-sm-row flex-column align-items-start">';
@@ -179,7 +139,7 @@
 ?>
 
         <label for="comment" class="pe-md-2">Add comment:</label>
-        <textarea id="comment" name="comment" rows="2" cols="30" maxlength="45"><?= isset($_SESSION['given_comment']) ? htmlspecialchars($_SESSION['given_comment']) : '' ?></textarea>
+        <textarea id="comment" name="comment" rows="2" cols="30" maxlength="45"><?= isset($oldFormData['comment']) ? e($oldFormData['comment']) : '' ?></textarea>
 
       </div>
 
@@ -213,29 +173,27 @@
 
 <?php
 
-  $transaction_added = $transaction.'_added';
+    $keys = ['amount', 'date', 'category', 'expense_categories', 'payment_methods', 'comment'];
 
-    if (isset($_SESSION[$transaction_added])) {
+    if (isset($_SESSION['transaction_added'])) {
 
-        echo '<p class="transaction-added mt-3">'.$transaction.' added successfully!</p>';
-        unset($_SESSION[$transaction_added]);
+        echo '<p class="transaction-added mt-3">'.mb_ucfirst($transaction).' added successfully!</p>';
+        unset($_SESSION['transaction_added']);
 
-    } else if (isset($_SESSION['transaction_error'])) {
+    } else {
 
-        echo '<p class="transaction-error mt-3">'.$_SESSION['transaction_error'].'</p>';
-        unset($_SESSION['transaction_error']);
+      foreach($keys as $key) {
+        
+        if (array_key_exists($key, $errors)){
+          
+          echo '<p class="transaction-error mt-3">'.mb_ucfirst($key).' error - '.e($errors[$key][0]).'</p>';
+ 
+        }
+
+      }
 
     }
-
-
     
-
-    if (array_key_exists('comment', $errors)) : ?>
-                <p id="amount-error" class="error" aria-live="polite">
-                  <?php echo e($errors['comment'][0]); ?>
-                </p>
-    <?php endif;   
-
     echo '</main>';
     echo '<img src="assets/images/'.$transaction.'.png" class="img-fluid illustration col-12 col-md-5 my-5"  alt="">';
 

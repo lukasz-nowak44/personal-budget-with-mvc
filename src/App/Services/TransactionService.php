@@ -122,6 +122,8 @@ class TransactionService
         ...($id_payment_method ? ['id_payment_method' => $id_payment_method] : [])
       ]
     );
+
+    $_SESSION['transaction_added'] = true;
   }
 
 }
