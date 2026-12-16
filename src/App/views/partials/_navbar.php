@@ -33,11 +33,11 @@ END;
   echo 'Display balance';
   echo '</a>';
   echo '<ul class="dropdown-menu" aria-labelledby="navbarDropdown">';
-  echo '<li><a class="dropdown-item" href="display-balance.php?period=current-month">Current month</a></li>';
-  echo '<li><a class="dropdown-item" href="display-balance.php?period=previous-month">Previous month</a></li>';
-  echo '<li><a class="dropdown-item" href="display-balance.php?period=current-year">Current year</a></li>';
+  echo '<li><a class="dropdown-item" href="/balance?period=current-month">Current month</a></li>';
+  echo '<li><a class="dropdown-item" href="/balance?period=previous-month">Previous month</a></li>';
+  echo '<li><a class="dropdown-item" href="/balance?period=current-year">Current year</a></li>';
   echo '<li><hr class="dropdown-divider"></li>';
-  echo '<li><a class="dropdown-item" href="display-balance.php?period=non-standard">non-standard</a></li>';
+  echo '<li><a class="dropdown-item" href="/balance?period=non-standard">non-standard</a></li>';
   echo '</ul>';
 
   echo '</li>'; 

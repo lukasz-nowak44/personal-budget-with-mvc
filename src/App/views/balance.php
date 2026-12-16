@@ -1,15 +1,6 @@
 <?php
 
-  session_start();
-
-  require_once 'helpers.php';
-
-  if (!(isset($_SESSION['logged_user_id']))) {
-    header('location: index.php');
-    exit();
-  }
-
-  $user_id = $_SESSION['logged_user_id'];
+  $user_id = $_SESSION['user'];
   $summaries = ['income' => [], 'expense' => []];
   $details   = ['income' => [], 'expense' => []];
   $sum_of_incomes = 0;
@@ -29,22 +20,22 @@
     $end_date = date('Y-m-d');
   }
 
-  require_once 'database.php';
+  // require_once 'database.php';
 
-  foreach (array_keys($summaries) as $transaction) {
+  // foreach (array_keys($summaries) as $transaction) {
 
-    $sql = "SELECT ".$transaction."s_category_assigned_to_users.name AS category_name, ".$transaction."s_category_assigned_to_users.id AS category_id,"." SUM(".$transaction."s.amount) AS total_amount FROM ".$transaction."s LEFT JOIN ".$transaction."s_category_assigned_to_users ON ".$transaction."s.".$transaction."_category_assigned_to_user_id=".$transaction."s_category_assigned_to_users.id WHERE ".$transaction."s.date_of_".$transaction." BETWEEN :start_date AND :end_date AND ".$transaction."s.user_id=:user_id
-    GROUP BY category_name
-    ORDER BY total_amount DESC";
+  //   $sql = "SELECT ".$transaction."s_category_assigned_to_users.name AS category_name, ".$transaction."s_category_assigned_to_users.id AS category_id,"." SUM(".$transaction."s.amount) AS total_amount FROM ".$transaction."s LEFT JOIN ".$transaction."s_category_assigned_to_users ON ".$transaction."s.".$transaction."_category_assigned_to_user_id=".$transaction."s_category_assigned_to_users.id WHERE ".$transaction."s.date_of_".$transaction." BETWEEN :start_date AND :end_date AND ".$transaction."s.user_id=:user_id
+  //   GROUP BY category_name
+  //   ORDER BY total_amount DESC";
 
-    $load_category_summaries = $db->prepare($sql);
-    $load_category_summaries->bindValue(":start_date", $start_date, PDO::PARAM_STR);
-    $load_category_summaries->bindValue(":end_date", $end_date, PDO::PARAM_STR);
-    $load_category_summaries->bindValue(":user_id", $user_id, PDO::PARAM_INT);
-    $load_category_summaries->execute();
+  //   $load_category_summaries = $db->prepare($sql);
+  //   $load_category_summaries->bindValue(":start_date", $start_date, PDO::PARAM_STR);
+  //   $load_category_summaries->bindValue(":end_date", $end_date, PDO::PARAM_STR);
+  //   $load_category_summaries->bindValue(":user_id", $user_id, PDO::PARAM_INT);
+  //   $load_category_summaries->execute();
 
-    $summaries[$transaction] = $load_category_summaries->fetchAll(PDO::FETCH_ASSOC);
-  }
+  //   $summaries[$transaction] = $load_category_summaries->fetchAll(PDO::FETCH_ASSOC);
+  // }
 
   $sum_of_incomes = array_sum(array_column($summaries['income'], 'total_amount'));
   $sum_of_expenses = array_sum(array_column($summaries['expense'], 'total_amount'));
@@ -55,7 +46,7 @@
 
 <?php
 
-  require_once 'head.php';
+  include $this->resolve("partials/_head.php"); 
 
 ?>
 
@@ -67,7 +58,7 @@
 
   $_SESSION['balance_active'] = true;
 
-  require_once 'navbar.php';
+  include $this->resolve("partials/_navbar.php"); 
 
 ?>
 
@@ -303,7 +294,7 @@
 
 <?php
 
-  require_once 'footer.php';
+  include $this->resolve("partials/_footer.php"); 
 
 ?>
  

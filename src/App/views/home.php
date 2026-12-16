@@ -31,21 +31,21 @@
 
       <section class="options">
 
-          <a class="card" href="transaction.php?transaction=income">
+          <a class="card" href="/transaction?transaction=income">
             <img src="./assets/icons/moneybag-plus.png" class="card-img-top" alt="">
             <div class="card-body">
               <p class="card-text">Add income</p>
             </div>
           </a>
 
-          <a class="card" href="transaction.php?transaction=expense">
+          <a class="card" href="/transaction?transaction=expense">
             <img src="./assets/icons/moneybag-minus.png" class="card-img-top" alt="">
             <div class="card-body">
               <p class="card-text">Add expense</p>
             </div>
           </a>
 
-          <a class="card current-month" href="display-balance.php?period=current-month">
+          <a class="card current-month" href="/balance?period=current-month">
             <img src="./assets/icons/calendar-month.png" class="card-img-top" alt="">
             <div class="card-body">
               <p class="card-text">Balance from current month</p>
@@ -68,10 +68,10 @@
                 </div>
                 <div class="modal-body">
                   <ul class="periods">
-                    <li><a class="dropdown-item" href="display-balance.php?period=current-month">Current month</a></li>
-                    <li><a class="dropdown-item" href="display-balance.php?period=previous-month">Previous month</a></li>
-                    <li><a class="dropdown-item" href="display-balance.php?period=current-year">Current year</a></li>
-                    <li><a class="dropdown-item" href="display-balance.php?period=non-standard">non-standard</a></li>
+                    <li><a class="dropdown-item" href="/balance?period=current-month">Current month</a></li>
+                    <li><a class="dropdown-item" href="/balance?period=previous-month">Previous month</a></li>
+                    <li><a class="dropdown-item" href="/balance?period=current-year">Current year</a></li>
+                    <li><a class="dropdown-item" href="/balance?period=non-standard">non-standard</a></li>
                   </ul>
                 </div>
                 <div class="modal-footer">
@@ -81,14 +81,14 @@
             </div>
           </div>
           
-          <a class="card" href="settings.php">
+          <a class="card" href="/settings">
             <img src="./assets/icons/settings.png" class="card-img-top" alt="">
             <div class="card-body">
               <p class="card-text">Change settings</p>
             </div>
           </a>
 
-          <a class="card" href="logout.php">
+          <a class="card" href="/logout">
             <img src="./assets/icons/logout.png" class="card-img-top" alt="">
             <div class="card-body">
               <p class="card-text">Logout</p>
