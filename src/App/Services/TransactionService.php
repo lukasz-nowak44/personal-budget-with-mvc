@@ -111,6 +111,8 @@ class TransactionService
       $payment_variable_name = ', :id_payment_method';
     }
 
+    $this->checkUserCategories($transaction, $formData);
+
     $this->db->query(
       "INSERT INTO ".$transaction."s (user_id, ".$transaction."_category_assigned_to_user_id, amount, date_of_".$transaction.", ".$transaction."_comment".$payment_column_name.") VALUES (:user_id, :id_category, :amount, :date, :comment".$payment_variable_name.")",
       [
@@ -126,4 +128,34 @@ class TransactionService
     $_SESSION['transaction_added'] = true;
   }
 
+  public function checkUserCategories (string $transaction, array $formData)
+  {
+    $categoryId = (int) ($transaction === 'income' ? $formData['category'] : $formData['expense_categories']);
+
+    $check = $this->db->query("SELECT 1 FROM {$transaction}s_category_assigned_to_users WHERE id = :id AND user_id = :user_id",
+    [
+      'id' => $categoryId,
+      'user_id' => $_SESSION['user']
+    ]);
+
+    if (!$check->count()) {
+        redirectTo('/');
+        exit();
+    }
+
+    if ($transaction === 'expense') {
+      $payment_method_id = $formData['payment_methods'];
+
+      $check_payment = $this->db->query("SELECT 1 FROM payment_methods_assigned_to_users WHERE id = :id AND user_id = :user_id",
+      [
+        'id' => $payment_method_id,
+        'user_id' => $_SESSION['user']
+      ]);
+
+      if (!$check_payment->count()) {
+        redirectTo('/');
+        exit();
+      }
+    }
+  }
 }
