@@ -35,7 +35,13 @@ class TransactionController {
 
   public function balanceView()
   {
-    echo $this->view->render('balance.php');
+    $summaries = $this->transactionService->getUserTransactions();
+
+    echo $this->view->render('/balance.php', 
+    [
+      'income' => $summaries['income'],
+      'expense' => $summaries['expense']
+    ]);
   }
 
   public function settingsView()

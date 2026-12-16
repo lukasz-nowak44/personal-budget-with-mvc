@@ -158,4 +158,45 @@ class TransactionService
       }
     }
   }
+
+  public function getUserTransactions()
+  {
+    $summaries = ['income' => [], 'expense' => []];
+    $details   = ['income' => [], 'expense' => []];
+    $sum_of_incomes = 0;
+    $sum_of_expenses = 0;
+
+    if (isset($_SESSION['startDate'])) {
+      $startDate = $_SESSION['startDate'];
+      unset($_SESSION['startDate']);
+    } else {
+      $startDate = date('Y-m-01');
+    }
+
+    if (isset($_SESSION['endDate'])) {
+      $endDate = $_SESSION['endDate'];
+      unset($_SESSION['endDate']);
+    } else {
+      $endDate = date('Y-m-d');
+    }
+
+    foreach (array_keys($summaries) as $transaction) {
+
+      $summaries[$transaction] = $this->db->query("SELECT ".$transaction."s_category_assigned_to_users.name AS category_name, ".$transaction."s_category_assigned_to_users.id AS category_id,"." SUM(".$transaction."s.amount) AS total_amount FROM ".$transaction."s LEFT JOIN ".$transaction."s_category_assigned_to_users ON ".$transaction."s.".$transaction."_category_assigned_to_user_id=".$transaction."s_category_assigned_to_users.id WHERE ".$transaction."s.date_of_".$transaction." BETWEEN :start_date AND :end_date AND ".$transaction."s.user_id=:user_id
+      GROUP BY category_name
+      ORDER BY total_amount DESC", 
+      [
+        "start_date" => $startDate,
+        "end_date" => $endDate,
+        "user_id" => $_SESSION['user'],
+      ])->findAll();
+
+    }
+
+    $sum_of_incomes = array_sum(array_column($summaries['income'], 'total_amount'));
+    $sum_of_expenses = array_sum(array_column($summaries['expense'], 'total_amount'));
+
+     return $summaries;
+  }
+
 }
