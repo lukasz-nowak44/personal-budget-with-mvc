@@ -1,8 +1,8 @@
-<?php
+<!-- <?php
 
   $transaction = $_GET['transaction'] ?? '';
 
-?>
+?> -->
 
 <!DOCTYPE html>
 <html lang="en">
@@ -39,7 +39,10 @@
   echo '<header>';
   echo '<h1 class="text-center text-md-start">Add new '.$transaction.':</h1>';
   echo '</header>';
-  echo '<form id="'.$transaction.'" action="add-transaction.php" method="post" novalidate>';
+  echo '<form id="'.$transaction.'" method="POST" novalidate>';
+
+  include $this->resolve('partials/_csrf.php'); 
+
   echo '<div class="field-'.$transaction.'">';
 
 ?>
@@ -51,6 +54,12 @@
     
 <?php
 
+    if (array_key_exists('amount', $errors)) : ?>
+                <p id="amount-error" class="error" aria-live="polite">
+                  <?php echo e($errors['amount'][0]); ?>
+                </p>
+    <?php endif; 
+
   echo '<div class="field-'.$transaction.'">';
 
 ?>
@@ -61,6 +70,12 @@
     </div>
 
 <?php
+
+    if (array_key_exists('date', $errors)) : ?>
+                <p id="amount-error" class="error" aria-live="polite">
+                  <?php echo e($errors['date'][0]); ?>
+                </p>
+    <?php endif; 
 
     echo '<div class="field-'.$transaction.'">';
 
@@ -152,6 +167,12 @@
 
     }
 
+    if (array_key_exists('category', $errors)) : ?>
+                <p id="amount-error" class="error" aria-live="polite">
+                  <?php echo e($errors['category'][0]); ?>
+                </p>
+    <?php endif; 
+
     echo '</div>';
     echo '<div class="field-'.$transaction.' d-flex flex-sm-row flex-column align-items-start">';
 
@@ -206,6 +227,15 @@
 
     }
 
+
+    
+
+    if (array_key_exists('comment', $errors)) : ?>
+                <p id="amount-error" class="error" aria-live="polite">
+                  <?php echo e($errors['comment'][0]); ?>
+                </p>
+    <?php endif;   
+
     echo '</main>';
     echo '<img src="assets/images/'.$transaction.'.png" class="img-fluid illustration col-12 col-md-5 my-5"  alt="">';
 
@@ -229,5 +259,3 @@
 
 </body>
 </html>
-
-    
