@@ -37,14 +37,14 @@
             <h2>Do you already have an account?</h2>
 
             <form class="pb-3" action="/login" method="post" novalidate>
-              <?php include $this->resolve('partials/_csrf.php'); ?>
+            <?php include $this->resolve('partials/_csrf.php'); ?>
 
             <div class="wrapper">
 
               <div class="field">
                 <label for="login" class="visually-hidden">Username</label>
                 <img src="assets/icons/user.svg" alt="">
-                <input id="login" type="text" name="username" value="<?php echo e($oldFormData['username'] ?? '') ?>"placeholder="username"
+                <input id="login" type="text" class="user-filled" name="username" value="<?php echo e($oldFormData['username'] ?? '') ?>"placeholder="username"
                         autocomplete="username" required aria-describedby="username-error">             
               </div>
 
@@ -63,7 +63,7 @@
             <div class="field">
               <label for="password" class="visually-hidden">Password</label>
               <img src="assets/icons/lock-password.svg" alt="">
-               <input id="password" type="password" name="password" placeholder="password"
+               <input id="password" type="password" class="user-filled" name="password" placeholder="password"
                       autocomplete="current-password" required aria-describedby="password-error">             
             </div>
 

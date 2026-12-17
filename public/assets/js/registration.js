@@ -21,7 +21,7 @@ function validate(input) {
 }
 
 form.addEventListener("submit", (e) => {
-  const inputs = [...form.querySelectorAll("input")];
+  const inputs = [...form.querySelectorAll("input.user-filled")];
   const results = inputs.map(validate);
 
   if (results.includes(false)) {

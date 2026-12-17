@@ -86,7 +86,7 @@ input::placeholder {
 }
 
 .field input[aria-invalid="true"]{
-  background: url(assets/icons/circle-x.svg) no-repeat right 0.5rem center white;
+  background: url(/assets/icons/circle-x.svg) no-repeat right 0.5rem center white;
 }
 
 .field:has(input[aria-invalid="true"]) img {
