@@ -14,6 +14,18 @@ function redirectTo(string $path)
   exit;
 }
 
+function calculateSumForColumnInArray(array $data, string $column)
+{
+  return array_sum(array_column($data, $column));
+}
+
+function calculatePercent (float $amount, float $sum)
+{
+  $percent = ($amount*100)/$sum;
+  
+  return round($percent, 1);
+}
+
 function dd(mixed $value) {
   echo "<pre>";
   var_dump($value);

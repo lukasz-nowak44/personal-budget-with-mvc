@@ -193,16 +193,14 @@
 
         $counter += 1;
         $class_percent = '';
-        $sum_of_incomes = array_sum(array_column($summaries['income'], 'total_amount'));
-        $sum_of_expenses = array_sum(array_column($summaries['expense'], 'total_amount'));
+        $sum_of_incomes = calculateSumForColumnInArray($summaries['income'], 'total_amount');
+        $sum_of_expenses = calculateSumForColumnInArray($summaries['expense'], 'total_amount');
 
         if ($transaction === 'income') {
-          $percent = ($category['total_amount']*100)/$sum_of_incomes;
+          $percent = calculatePercent($category['total_amount'],$sum_of_incomes);
         } else {
-          $percent = ($category['total_amount']*100)/$sum_of_expenses;
+          $percent = calculatePercent($category['total_amount'],$sum_of_expenses);
         }
-
-        $percent = round($percent, 1);
 
         if ($transaction === 'expense') {
           $class_percent = ' class="percent"';
