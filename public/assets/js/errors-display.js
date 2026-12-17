@@ -7,3 +7,4 @@ for (let i=0; i<errorsDescriptions.length; i++) {
   document.querySelector("input#"+nameOfId).setAttribute("aria-invalid","true");
 
 }
+

@@ -36,7 +36,7 @@
             </div>  
 
               <?php if (array_key_exists('username', $errors)) : ?>
-                <p id="username-error" class="error" aria-live="polite">
+                <p class="error login">
                   <?php echo e($errors['username'][0]); ?>
                 </p>
               <?php endif; ?>
@@ -56,7 +56,7 @@
             </div>
 
               <?php if (array_key_exists('email', $errors)) : ?>
-                <p id="email-error" class="error" aria-live="polite">
+                <p class="error email">
                   <?php echo e($errors['email'][0]); ?>
                 </p>
               <?php endif; ?>            
@@ -74,7 +74,7 @@
             </div>
 
               <?php if (array_key_exists('password', $errors)) : ?>
-                <p id="password-error" class="error" aria-live="polite">
+                <p class="error password">
                   <?php echo e($errors['password'][0]); ?>
                 </p>
               <?php endif; ?>            
@@ -91,7 +91,7 @@
               <input id="repeat-password" type="password" class="user-filled" name="repeat_password" placeholder="repeat password" required aria-describedby="repeat-password-error">
             </div>
               <?php if (array_key_exists('repeat_password', $errors)) : ?>
-                <p id="repeat-password-error" class="error" aria-live="polite">
+                <p class="error repeat_password">
                   <?php echo e($errors['repeat_password'][0]); ?>
                 </p>
               <?php endif; ?>           
@@ -109,7 +109,7 @@
             </div>
             
               <?php if (array_key_exists('agreement', $errors)) : ?>
-                <p id="agreement-error" class="error" aria-live="polite">
+                <p class="error agreement">
                   <?php echo e($errors['agreement'][0]); ?>
                 </p>
               <?php endif; ?> 
