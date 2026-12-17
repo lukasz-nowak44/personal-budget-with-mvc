@@ -162,9 +162,6 @@ class TransactionService
   public function getUserTransactions()
   {
     $summaries = ['income' => [], 'expense' => []];
-    $details   = ['income' => [], 'expense' => []];
-    $sum_of_incomes = 0;
-    $sum_of_expenses = 0;
 
     if (isset($_SESSION['startDate'])) {
       $startDate = $_SESSION['startDate'];
@@ -188,7 +185,7 @@ class TransactionService
       [
         "start_date" => $startDate,
         "end_date" => $endDate,
-        "user_id" => $_SESSION['user'],
+        "user_id" => $_SESSION['user']
       ])->findAll();
 
     }
@@ -196,4 +193,49 @@ class TransactionService
      return $summaries;
   }
 
+  public function getTransactionDetails()
+  {
+    $details = ['income' => [], 'expense' => []];
+
+    if (isset($_SESSION['startDate'])) {
+      $startDate = $_SESSION['startDate'];
+      unset($_SESSION['startDate']);
+    } else {
+      $startDate = date('Y-m-01');
+    }
+
+    if (isset($_SESSION['endDate'])) {
+      $endDate = $_SESSION['endDate'];
+      unset($_SESSION['endDate']);
+    } else {
+      $endDate = date('Y-m-d');
+    }
+
+    foreach(array_keys($details) as $transaction) {
+
+      $payment_method_name = '';
+      $payment_methods_joined = '';
+
+      if ($transaction === 'expense') {
+        $payment_method_name = 'payment_methods_assigned_to_users.name AS payment,';
+        $payment_methods_joined = 'INNER JOIN payment_methods_assigned_to_users ON expenses.payment_method_assigned_to_user_id=payment_methods_assigned_to_users.id';
+      }
+
+      $stmt = $this->db->query("SELECT {$transaction}_category_assigned_to_user_id AS category_id,
+        date_of_{$transaction} AS date, amount, {$payment_method_name} {$transaction}_comment AS comment FROM {$transaction}s {$payment_methods_joined}
+        WHERE {$transaction}s.user_id = :user_id AND date_of_{$transaction} BETWEEN :start AND :end
+        ORDER BY date_of_{$transaction}",
+        [
+          "start" => $startDate,
+          "end" => $endDate,
+          "user_id" => $_SESSION['user']
+        ]);
+
+      foreach ($stmt->findAll() as $row) {
+        $details[$transaction][$row['category_id']][] = $row;
+      }    
+    }
+
+    return $details;
+  }
 }
