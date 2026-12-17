@@ -43,13 +43,12 @@ class TransactionController {
       'summaries' => $summaries,
       'details' => $details
     ]);
+
   }
 
   public function settingsView()
   {
     echo $this->view->render('settings.php');
   }
-
-  
 
 }

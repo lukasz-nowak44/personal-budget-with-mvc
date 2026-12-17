@@ -163,19 +163,7 @@ class TransactionService
   {
     $summaries = ['income' => [], 'expense' => []];
 
-    if (isset($_SESSION['startDate'])) {
-      $startDate = $_SESSION['startDate'];
-      unset($_SESSION['startDate']);
-    } else {
-      $startDate = date('Y-m-01');
-    }
-
-    if (isset($_SESSION['endDate'])) {
-      $endDate = $_SESSION['endDate'];
-      unset($_SESSION['endDate']);
-    } else {
-      $endDate = date('Y-m-d');
-    }
+    setStartAndEndDay();
 
     foreach (array_keys($summaries) as $transaction) {
 
@@ -183,33 +171,23 @@ class TransactionService
       GROUP BY category_name
       ORDER BY total_amount DESC", 
       [
-        "start_date" => $startDate,
-        "end_date" => $endDate,
+        "start_date" => $_SESSION['start_date'],
+        "end_date" => $_SESSION['end_date'],
         "user_id" => $_SESSION['user']
       ])->findAll();
 
     }
 
-     return $summaries;
+    unsetStartAndEndDay();
+
+    return $summaries;
   }
 
   public function getTransactionDetails()
   {
     $details = ['income' => [], 'expense' => []];
 
-    if (isset($_SESSION['startDate'])) {
-      $startDate = $_SESSION['startDate'];
-      unset($_SESSION['startDate']);
-    } else {
-      $startDate = date('Y-m-01');
-    }
-
-    if (isset($_SESSION['endDate'])) {
-      $endDate = $_SESSION['endDate'];
-      unset($_SESSION['endDate']);
-    } else {
-      $endDate = date('Y-m-d');
-    }
+    setStartAndEndDay();
 
     foreach(array_keys($details) as $transaction) {
 
@@ -226,8 +204,8 @@ class TransactionService
         WHERE {$transaction}s.user_id = :user_id AND date_of_{$transaction} BETWEEN :start AND :end
         ORDER BY date_of_{$transaction}",
         [
-          "start" => $startDate,
-          "end" => $endDate,
+          "start" => $_SESSION['start_date'],
+          "end" => $_SESSION['end_date'],
           "user_id" => $_SESSION['user']
         ]);
 
@@ -235,6 +213,8 @@ class TransactionService
         $details[$transaction][$row['category_id']][] = $row;
       }    
     }
+
+    unsetStartAndEndDay();
 
     return $details;
   }

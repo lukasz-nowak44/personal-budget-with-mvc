@@ -31,14 +31,17 @@
 
           <h1>Check balance</h1>
 
-          <form id="balance" action="display-balance.php" method="post" novalidate>
+          <form id="balance" action="/balance" method="POST" novalidate>
+          <?php include $this->resolve('partials/_csrf.php'); ?>
 
             <div class="field-balance">
               <label for="periods">For which period would you like to see the balance:</label>
               <select id="periods" name="period" onchange="this.form.submit()">
 
                 <option class="current-month" value="current month" <?= isset($_SESSION['current_month_selected']) ? 'selected' : '' ?>>Current month</option>
-                <option class="previous-month" value="previous month" <?= isset($_SESSION['previous_month_selected']) ? 'selected' : '' ?>>Previous month</option>
+                <option class="previous-month" value="previous month" 
+                <?= isset($_SESSION['previous_month_selected']) ? 'selected' : '' ?>
+                >Previous month</option>
                 <option class="current-year" value="current year" <?= isset($_SESSION['current_year_selected']) ? 'selected' : '' ?>>Current year</option>
                 <option class="non-standard" value="non standard" <?= isset($_SESSION['non_standard_selected']) ? 'selected' : '' ?>>non-standard</option>
 <?php
@@ -51,8 +54,8 @@
               }
               if(isset($_SESSION['current_year_selected'])) {
                 unset($_SESSION['current_year_selected']);
-              }            
-
+              }
+               
 ?>
 
             </select>
@@ -107,7 +110,9 @@
 <?php
 
     $target_id = 0;  
-    $modal_id = 0;  
+    $modal_id = 0; 
+    $sum_of_incomes = calculateSumForColumnInArray($summaries['income'], 'total_amount');
+    $sum_of_expenses = calculateSumForColumnInArray($summaries['expense'], 'total_amount');
 
     foreach (array_keys($summaries) as $transaction) {
 
@@ -133,9 +138,7 @@
 
         $counter += 1;
         $class_percent = '';
-        $sum_of_incomes = calculateSumForColumnInArray($summaries['income'], 'total_amount');
-        $sum_of_expenses = calculateSumForColumnInArray($summaries['expense'], 'total_amount');
-
+        
         if ($transaction === 'income') {
           $percent = calculatePercent($category['total_amount'],$sum_of_incomes);
         } else {
@@ -202,7 +205,7 @@
 
                 <section class="verdict">
 
-                  <h3>Your balance is equal: <strong class="result"><?php echo ($sum_of_incomes-$sum_of_expenses) ?></strong> PLN.</h3>
+                  <h3>Your balance is equal: <strong class="result"><?php echo e($sum_of_incomes-$sum_of_expenses) ?></strong> PLN.</h3>
                   <p class="surplus">Congratulations. You manage your finances brilliantly!</p>
                   <p class="deficit">Watch out—you’re falling into debt!</p>
 
@@ -212,7 +215,7 @@
 
                 <p class="no-data">You have not registered any expenses... 
                   <br>Add something: 
-                  <a href="./expense.php" class="btn btn-primary close mt-2 fw-bolder" alt="">ADD EXPENSE</a>
+                  <a href="/transaction?transaction=expense" class="btn btn-primary close mt-2 fw-bolder" alt="">ADD EXPENSE</a>
                 </p>
 
                 <canvas id="expensesChart"></canvas>

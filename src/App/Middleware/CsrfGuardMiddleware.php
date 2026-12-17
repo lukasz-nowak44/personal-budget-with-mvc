@@ -5,9 +5,14 @@ declare(strict_types=1);
 namespace App\Middleware;
 
 use Framework\Contracts\MiddlewareInterface;
+use Framework\TemplateEngine;
 
 class CsrfGuardMiddleware implements MiddlewareInterface
 {
+  public function __construct(private TemplateEngine $view)
+  {
+  }
+
   public function process(callable $next)
   {
     $requestMethod = strtoupper($_SERVER['REQUEST_METHOD']);
@@ -22,7 +27,7 @@ class CsrfGuardMiddleware implements MiddlewareInterface
       redirectTo('/login');
     }
 
-    unset($_SESSION['token']);
+    $this->view->addGlobal('csrfToken', $_SESSION['token']);
 
     $next();
   }
