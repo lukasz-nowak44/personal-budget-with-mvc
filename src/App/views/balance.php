@@ -1,24 +1,24 @@
 <?php
 
-  $user_id = $_SESSION['user'];
-  $summaries = ['income' => [], 'expense' => []];
-  $details   = ['income' => [], 'expense' => []];
-  $sum_of_incomes = 0;
-  $sum_of_expenses = 0;
+  // $user_id = $_SESSION['user'];
+  // $summaries = ['income' => [], 'expense' => []];
+  // $details   = ['income' => [], 'expense' => []];
+  // $sum_of_incomes = 0;
+  // $sum_of_expenses = 0;
 
-  if (isset($_SESSION['start_date'])) {
-    $start_date = $_SESSION['start_date'];
-    unset($_SESSION['start_date']);
-  } else {
-    $start_date = date('Y-m-01');
-  }
+  // if (isset($_SESSION['start_date'])) {
+  //   $start_date = $_SESSION['start_date'];
+  //   unset($_SESSION['start_date']);
+  // } else {
+  //   $start_date = date('Y-m-01');
+  // }
 
-  if (isset($_SESSION['end_date'])) {
-    $end_date = $_SESSION['end_date'];
-    unset($_SESSION['end_date']);
-  } else {
-    $end_date = date('Y-m-d');
-  }
+  // if (isset($_SESSION['end_date'])) {
+  //   $end_date = $_SESSION['end_date'];
+  //   unset($_SESSION['end_date']);
+  // } else {
+  //   $end_date = date('Y-m-d');
+  // }
 
   // require_once 'database.php';
 
@@ -37,8 +37,8 @@
   //   $summaries[$transaction] = $load_category_summaries->fetchAll(PDO::FETCH_ASSOC);
   // }
 
-  $sum_of_incomes = array_sum(array_column($summaries['income'], 'total_amount'));
-  $sum_of_expenses = array_sum(array_column($summaries['expense'], 'total_amount'));
+  // $sum_of_incomes = array_sum(array_column($summaries['income'], 'total_amount'));
+  // $sum_of_expenses = array_sum(array_column($summaries['expense'], 'total_amount'));
 
 ?>
 <!DOCTYPE html>
@@ -174,25 +174,27 @@
       $payment_method_name = '';
       $payment_methods_joined = '';
 
-      if ($transaction === 'expense') {
-        $payment_method_name = 'payment_methods_assigned_to_users.name AS payment,';
-        $payment_methods_joined = 'INNER JOIN payment_methods_assigned_to_users ON expenses.payment_method_assigned_to_user_id=payment_methods_assigned_to_users.id';
-      }
+      // if ($transaction === 'expense') {
+      //   $payment_method_name = 'payment_methods_assigned_to_users.name AS payment,';
+      //   $payment_methods_joined = 'INNER JOIN payment_methods_assigned_to_users ON expenses.payment_method_assigned_to_user_id=payment_methods_assigned_to_users.id';
+      // }
 
-      $stmt = $db->prepare("SELECT {$transaction}_category_assigned_to_user_id AS category_id,
-      date_of_{$transaction} AS date, amount, {$payment_method_name} {$transaction}_comment AS comment FROM {$transaction}s {$payment_methods_joined}
-      WHERE {$transaction}s.user_id = :user_id AND date_of_{$transaction} BETWEEN :start AND :end
-      ORDER BY date_of_{$transaction}");
-      $stmt->execute([':user_id' => $user_id, ':start' => $start_date, ':end' => $end_date]);
+      // $stmt = $db->prepare("SELECT {$transaction}_category_assigned_to_user_id AS category_id,
+      // date_of_{$transaction} AS date, amount, {$payment_method_name} {$transaction}_comment AS comment FROM {$transaction}s {$payment_methods_joined}
+      // WHERE {$transaction}s.user_id = :user_id AND date_of_{$transaction} BETWEEN :start AND :end
+      // ORDER BY date_of_{$transaction}");
+      // $stmt->execute([':user_id' => $user_id, ':start' => $start_date, ':end' => $end_date]);
 
-      foreach ($stmt->fetchAll(PDO::FETCH_ASSOC) as $row) {
-        $details[$transaction][$row['category_id']][] = $row;
-      }    
+      // foreach ($stmt->fetchAll(PDO::FETCH_ASSOC) as $row) {
+      //   $details[$transaction][$row['category_id']][] = $row;
+      // }    
 
       foreach($summaries[$transaction] as $category){
 
         $counter += 1;
         $class_percent = '';
+        $sum_of_incomes = array_sum(array_column($summaries['income'], 'total_amount'));
+        $sum_of_expenses = array_sum(array_column($summaries['expense'], 'total_amount'));
 
         if ($transaction === 'income') {
           $percent = ($category['total_amount']*100)/$sum_of_incomes;
@@ -221,37 +223,37 @@
       echo '</tbody>';
       echo '</table>';
       
-      foreach($summaries[$transaction] as $category) {
+      // foreach($summaries[$transaction] as $category) {
 
-        $modal_id++;
+      //   $modal_id++;
 
-        echo '<div class="modal fade" id="details-'.$modal_id.'" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-hidden="true"><div class="modal-dialog"><div class="modal-content"><div class="modal-header"><h4 class="modal-title">'.htmlspecialchars($category['category_name']).'</h4><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button></div><div class="modal-body"><table class="details"><thead><tr>';
+      //   echo '<div class="modal fade" id="details-'.$modal_id.'" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-hidden="true"><div class="modal-dialog"><div class="modal-content"><div class="modal-header"><h4 class="modal-title">'.htmlspecialchars($category['category_name']).'</h4><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button></div><div class="modal-body"><table class="details"><thead><tr>';
 
-        $payment_method_label = '';
+      //   $payment_method_label = '';
 
-        if ($transaction === "expense") {
-          $payment_method_label = '<th>payment method</th>';
-        }
+      //   if ($transaction === "expense") {
+      //     $payment_method_label = '<th>payment method</th>';
+      //   }
 
-        echo '<th>date</th><th>amount [PLN]</th>'.$payment_method_label.'<th>comment</th></tr>';
-        echo '</thead><tbody>';
+      //   echo '<th>date</th><th>amount [PLN]</th>'.$payment_method_label.'<th>comment</th></tr>';
+      //   echo '</thead><tbody>';
     
-        foreach ($details[$transaction][$category['category_id']] ?? [] as $detail) {
-          $payment_method_field = '';
+      //   foreach ($details[$transaction][$category['category_id']] ?? [] as $detail) {
+      //     $payment_method_field = '';
 
-          if ($transaction === "expense") {
-            $payment_method_field = '<td>'.$detail['payment'].'</td>';
-          }
+      //     if ($transaction === "expense") {
+      //       $payment_method_field = '<td>'.$detail['payment'].'</td>';
+      //     }
 
-          echo '<tr><td>' . e($detail['date']) . '</td><td class="amount">' . e($detail['amount']) . '</td>'
-          . $payment_method_field . '<td>' . e($detail['comment']) . '</td></tr>';
+      //     echo '<tr><td>' . e($detail['date']) . '</td><td class="amount">' . e($detail['amount']) . '</td>'
+      //     . $payment_method_field . '<td>' . e($detail['comment']) . '</td></tr>';
 
-        }
+      //   }
 
-        echo '</tbody></table></div>';
-        echo '<div class="modal-footer"><a class="btn btn-primary close" href="settings.php">Edit</a><button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button></div></div></div></div>';
+      //   echo '</tbody></table></div>';
+      //   echo '<div class="modal-footer"><a class="btn btn-primary close" href="settings.php">Edit</a><button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button></div></div></div></div>';
 
-      }
+      // }
   
     
     } 

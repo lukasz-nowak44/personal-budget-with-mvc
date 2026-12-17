@@ -39,8 +39,7 @@ class TransactionController {
 
     echo $this->view->render('/balance.php', 
     [
-      'income' => $summaries['income'],
-      'expense' => $summaries['expense']
+      'summaries' => $summaries,
     ]);
   }
 

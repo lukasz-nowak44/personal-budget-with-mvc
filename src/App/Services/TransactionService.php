@@ -193,9 +193,6 @@ class TransactionService
 
     }
 
-    $sum_of_incomes = array_sum(array_column($summaries['income'], 'total_amount'));
-    $sum_of_expenses = array_sum(array_column($summaries['expense'], 'total_amount'));
-
      return $summaries;
   }
 
