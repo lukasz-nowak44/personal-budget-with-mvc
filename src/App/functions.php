@@ -58,16 +58,6 @@ function setStartAndEndDay()
 
 }
 
-function unsetStartAndEndDay()
-{
-  if (isset($_SESSION['start_date'])){
-    unset($_SESSION['start_date']);
-
-  } elseif (isset($_SESSION['end_date'])){
-    unset($_SESSION['start_date']);
-  }
-}
-
 function dd(mixed $value) {
   echo "<pre>";
   var_dump($value);

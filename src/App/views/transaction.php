@@ -162,7 +162,7 @@
             <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                   </div>
                   <div class="modal-body d-flex justify-content-between">
-                    <a href="home.php" class="btn btn-primary cancel">Yes</a>
+                    <a href="/" class="btn btn-primary cancel">Yes</a>
                     <button type="button" class="btn btn-secondary add" data-bs-dismiss="modal">No</button>   
                   </div>
                 </div>

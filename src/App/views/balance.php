@@ -97,7 +97,7 @@
 
             <div class="row">
 
-              <h2 class="pb-4">It's summary for <strong class="selected-period"></strong><?= isset($_SESSION['non_standard_selected']) ? ' (from '.$start_date.' to '.$end_date.' <button type="button" class="btn btn-primary close change-range">change</button>)' : '' ?>:</h2>
+              <h2 class="pb-4">It's summary for <strong class="selected-period"></strong><?= isset($_SESSION['non_standard_selected']) ? ' (from '.$_SESSION['start_date'].' to '.$_SESSION['end_date'].' <button type="button" class="btn btn-primary close change-range">change</button>)' : '' ?>:</h2>
 <?php
 
              if(isset($_SESSION['non_standard_selected'])) {
@@ -192,7 +192,7 @@
         }
 
         echo '</tbody></table></div>';
-        echo '<div class="modal-footer"><a class="btn btn-primary close" href="settings.php">Edit</a><button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button></div></div></div></div>';
+        echo '<div class="modal-footer"><a class="btn btn-primary close" href="/settings">Edit</a><button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button></div></div></div></div>';
 
       }
    

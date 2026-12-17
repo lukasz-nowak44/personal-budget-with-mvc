@@ -178,8 +178,6 @@ class TransactionService
 
     }
 
-    unsetStartAndEndDay();
-
     return $summaries;
   }
 
@@ -213,8 +211,6 @@ class TransactionService
         $details[$transaction][$row['category_id']][] = $row;
       }    
     }
-
-    unsetStartAndEndDay();
 
     return $details;
   }
