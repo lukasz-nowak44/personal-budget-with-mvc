@@ -14,6 +14,7 @@ function registerRoutes(App $app) {
   $app->post('/login', [AuthController::class, 'login'])->add(GuestOnlyMiddleware::class);
   $app->get('/register', [AuthController::class, 'registerView'])->add(GuestOnlyMiddleware::class);
   $app->post('/register', [AuthController::class, 'register'])->add(GuestOnlyMiddleware::class);
+  $app->get('/registration-confirmation', [AuthController::class, 'registrationConfirmation'])->add(AuthRequiredMiddleware::class);
   $app->get('/logout', [AuthController::class, 'logout'])->add(AuthRequiredMiddleware::class);
   $app->get('/terms', [AuthController::class, 'terms'])->add(GuestOnlyMiddleware::class);
   $app->get('/transaction', [TransactionController::class, 'transactionView'])->add(AuthRequiredMiddleware::class);

@@ -23,7 +23,12 @@ class AuthController {
 
     $this->userService->create($_POST);
 
-    redirectTo('/');
+    redirectTo('/registration-confirmation');
+  }
+
+  public function registrationConfirmation()
+  {
+    echo $this->view->render("registration-confirmation.php");
   }
 
   public function loginView() {

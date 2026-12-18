@@ -1,11 +1,5 @@
 <?php
   $transaction = $_GET['transaction'] ?? '';
-?>
-
-<!DOCTYPE html>
-<html lang="en">
-
-<?php
 
   include $this->resolve("partials/_head.php"); 
 
