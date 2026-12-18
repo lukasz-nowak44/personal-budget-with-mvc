@@ -45,4 +45,9 @@ class AuthController {
     redirectTo('/login');
   }
 
+  public function terms()
+  {
+    echo $this->view->render("terms.php");
+  }
+
 }

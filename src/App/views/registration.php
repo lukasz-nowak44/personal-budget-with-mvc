@@ -104,7 +104,7 @@
 
             <div class="form-check">
               <label class="form-check-label pb-3" for="agreement"><input class="form-check-input user-filled me-2" type="checkbox" name="agreement" id="agreement" aria-describedby="agreement-error" <?php echo $oldFormData['agreement'] ?? false ? 'checked' : '' ?> required>
-                <small>If you want to use our application you need to approve our <a href="./terms.php">terms and conditions</a></small>
+                <small>If you want to use our application you need to approve our <a href="/terms">terms and conditions</a></small>
               </label>
             </div>
             
