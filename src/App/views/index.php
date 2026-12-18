@@ -48,12 +48,6 @@
                         autocomplete="username" required aria-describedby="username-error">             
               </div>
 
-              <?php if (array_key_exists('username', $errors)) : ?>
-                <p id="username-error" class="error" aria-live="polite">
-                  <?php echo e($errors['username'][0]); ?>
-                </p>
-              <?php endif; ?>
-
               <p id="username-error" class="error" aria-live="polite"></p>         
 
           </div>
@@ -68,7 +62,7 @@
             </div>
 
             <?php if (array_key_exists('password', $errors)) : ?>
-                <p id="password-error" class="error" aria-live="polite">
+                <p id="password-error" class="validation error password" aria-live="polite">
                   <?php echo e($errors['password'][0]); ?>
                 </p>
             <?php endif; ?>

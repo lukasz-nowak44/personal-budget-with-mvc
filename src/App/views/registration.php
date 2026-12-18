@@ -36,7 +36,7 @@
             </div>  
 
               <?php if (array_key_exists('username', $errors)) : ?>
-                <p class="error login">
+                <p class="validation error login">
                   <?php echo e($errors['username'][0]); ?>
                 </p>
               <?php endif; ?>
@@ -56,7 +56,7 @@
             </div>
 
               <?php if (array_key_exists('email', $errors)) : ?>
-                <p class="error email">
+                <p class="validation error email">
                   <?php echo e($errors['email'][0]); ?>
                 </p>
               <?php endif; ?>            
@@ -74,7 +74,7 @@
             </div>
 
               <?php if (array_key_exists('password', $errors)) : ?>
-                <p class="error password">
+                <p class="validation error password">
                   <?php echo e($errors['password'][0]); ?>
                 </p>
               <?php endif; ?>            
@@ -91,7 +91,7 @@
               <input id="repeat-password" type="password" class="user-filled" name="repeat_password" placeholder="repeat password" required aria-describedby="repeat-password-error">
             </div>
               <?php if (array_key_exists('repeat_password', $errors)) : ?>
-                <p class="error repeat_password">
+                <p class="validation error repeat-password">
                   <?php echo e($errors['repeat_password'][0]); ?>
                 </p>
               <?php endif; ?>           
@@ -109,7 +109,7 @@
             </div>
             
               <?php if (array_key_exists('agreement', $errors)) : ?>
-                <p class="error agreement">
+                <p class="validation error agreement">
                   <?php echo e($errors['agreement'][0]); ?>
                 </p>
               <?php endif; ?> 
