@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace App\config;
 
 use Framework\App;
-use App\Controllers\{HomeController, AuthController, TransactionController};
+use App\Controllers\{HomeController, AuthController, TransactionController, ErrorController};
 use App\Middleware\{AuthRequiredMiddleware, GuestOnlyMiddleware};
 
 function registerRoutes(App $app) {
@@ -21,4 +21,5 @@ function registerRoutes(App $app) {
   $app->get('/balance', [TransactionController::class, 'balanceView'])->add(AuthRequiredMiddleware::class);
   $app->post('/balance', [TransactionController::class, 'balanceView'])->add(AuthRequiredMiddleware::class);
   $app->get('/settings', [TransactionController::class, 'settingsView'])->add(AuthRequiredMiddleware::class);
+  $app->setErrorHandler([ErrorController::class, 'notFound']);
 }
