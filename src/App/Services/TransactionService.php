@@ -100,8 +100,7 @@ class TransactionService
 
     $formattedDate = "{$formData['date']} 00:00:00";
     $payment_column_name = '';
-    $payment_variable_name = '';
-    $id_category = $formData['category'];
+    $payment_variable_name = '';  
     $id_payment_method = '';
 
     if ($transaction === 'expense') {
@@ -109,6 +108,8 @@ class TransactionService
       $id_payment_method = $formData['payment_methods'];
       $payment_column_name = ', payment_method_assigned_to_user_id';
       $payment_variable_name = ', :id_payment_method';
+    } else {
+      $id_category = $formData['category'];
     }
 
     $this->checkUserCategories($transaction, $formData);

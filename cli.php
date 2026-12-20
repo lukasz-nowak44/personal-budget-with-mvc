@@ -5,7 +5,7 @@ require __DIR__ . '/vendor/autoload.php';
 
 
 use Framework\Database;
-use App\Config\Paths;
+use App\config\Paths;
 use Dotenv\Dotenv;
 
 $dotenv = Dotenv::createImmutable(Paths::ROOT);
@@ -17,7 +17,7 @@ $db = new Database($_ENV['DB_DRIVER'], [
   'dbname' => $_ENV['DB_NAME']
 ], $_ENV['DB_USER'], $_ENV['DB_PASS']);
 
-$sqlFile = file_get_contents("./database.sql");
+$sqlFile = file_get_contents(Paths::ROOT . "/database.sql");
 
 $db->query($sqlFile);
 
