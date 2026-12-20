@@ -4,7 +4,8 @@ CREATE TABLE IF NOT EXISTS users(
   password varchar(255) NOT NULL,
   email varchar(255) NOT NULL,
   PRIMARY KEY(id),
-  UNIQUE KEY(email)
+  UNIQUE KEY unique_email (email),
+  UNIQUE KEY unique_username (username)
 );
 
 CREATE TABLE IF NOT EXISTS incomes_category_default(

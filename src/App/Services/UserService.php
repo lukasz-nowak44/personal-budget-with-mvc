@@ -27,6 +27,20 @@ class UserService
     }
   }
 
+  public function isUsernameTaken(string $username): void
+  {
+    $user = $this->db->query(
+      "SELECT id FROM users WHERE username=:username",
+      ['username' => $username]
+    )->find();
+
+    if ($user) {
+      throw new ValidationException([
+        'username' => ['Username already taken']
+      ]);
+    }
+  }
+
   public function create(array $formData)
   {
     $password = password_hash($formData['password'], PASSWORD_DEFAULT);
