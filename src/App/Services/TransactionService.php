@@ -166,14 +166,30 @@ class TransactionService
     setStartAndEndDay();
 
     foreach (array_keys($summaries) as $transaction) {
+      $table = "{$transaction}s";
+      $categoryTable = "{$transaction}s_category_assigned_to_users";
+      $categoryColumn = "{$transaction}_category_assigned_to_user_id";
+      $dateColumn = "date_of_{$transaction}";
 
-      $summaries[$transaction] = $this->db->query("SELECT ".$transaction."s_category_assigned_to_users.name AS category_name, ".$transaction."s_category_assigned_to_users.id AS category_id,"." SUM(".$transaction."s.amount) AS total_amount FROM ".$transaction."s LEFT JOIN ".$transaction."s_category_assigned_to_users ON ".$transaction."s.".$transaction."_category_assigned_to_user_id=".$transaction."s_category_assigned_to_users.id WHERE ".$transaction."s.date_of_".$transaction." BETWEEN :start_date AND :end_date AND ".$transaction."s.user_id=:user_id
-      GROUP BY category_name
-      ORDER BY total_amount DESC", 
-      [
-        "start_date" => $_SESSION['start_date'],
-        "end_date" => $_SESSION['end_date'],
-        "user_id" => $_SESSION['user']
+      $sql = "
+          SELECT
+              c.id AS category_id,
+              c.name AS category_name,
+              SUM(t.amount) AS total_amount
+          FROM {$table} AS t
+          INNER JOIN {$categoryTable} AS c
+              ON t.{$categoryColumn} = c.id
+              AND t.user_id = c.user_id
+          WHERE t.user_id = :user_id
+              AND t.{$dateColumn} BETWEEN :start_date AND :end_date
+          GROUP BY c.id, c.name
+          ORDER BY total_amount DESC
+      ";
+
+      $summaries[$transaction] = $this->db->query($sql, [
+          'start_date' => $_SESSION['start_date'],
+          'end_date' => $_SESSION['end_date'],
+          'user_id' => $_SESSION['user']
       ])->findAll();
 
     }
