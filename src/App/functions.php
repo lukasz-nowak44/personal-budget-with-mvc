@@ -52,10 +52,40 @@ function setStartAndEndDay()
       break;
 
     case 'non standard':
-      $_SESSION['start_date'] = $_POST['start_date'] ?? null; 
-      $_SESSION['end_date'] = $_POST['end_date'] ?? null;
+      $startDate = $_POST['start_date'] ?? null;
+      $endDate = $_POST['end_date'] ?? null;
+      
+       if (
+          !isValidDate($startDate)
+          || !isValidDate($endDate)
+          || $startDate > $endDate
+      ) {
+          throw new \Framework\Exceptions\ValidationException([
+              'date' => ['Invalid date range']
+          ]);
+      }
+
+      $_SESSION['start_date'] = $startDate;
+      $_SESSION['end_date'] = $endDate;
       $_SESSION['non_standard_selected'] = true;
+
       break;
+  }
+
+  function isValidDate(mixed $value): bool
+  {
+      if (!is_string($value)) {
+          return false;
+      }
+
+      if (!preg_match('/^\d{4}-\d{2}-\d{2}\z/', $value)) {
+          return false;
+      }
+
+      $date = DateTimeImmutable::createFromFormat('!Y-m-d', $value);
+
+      return $date !== false
+          && $date->format('Y-m-d') === $value;
   }
 
 }

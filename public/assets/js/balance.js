@@ -11,8 +11,21 @@ const barColors = ["red", "green","blue","orange","brown", "yellow", "lavender",
 const numberOfElement = document.querySelectorAll(".category-expense").length;
 let fontLegend = 12;
 
-document.getElementById("start-date").value = "2020-01-01";
-document.getElementById("end-date").valueAsDate = new Date();
+const startDate = document.getElementById("start-date");
+const endDate = document.getElementById("end-date");
+
+startDate.value = "2020-01-01";
+endDate.valueAsDate = new Date();
+
+function updateDateLimits() {
+  endDate.min = startDate.value;
+  startDate.max = endDate.value;
+}
+
+startDate.addEventListener("change", updateDateLimits);
+endDate.addEventListener("change", updateDateLimits);
+
+updateDateLimits();
 
 const categories = [...document.querySelectorAll(".category-expense")].map(el => el.textContent);
 const percents   = [...document.querySelectorAll(".percent")].map(el => Number(el.textContent));

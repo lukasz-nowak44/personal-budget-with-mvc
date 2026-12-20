@@ -94,7 +94,19 @@
 
             <div class="row">
 
-              <h2 class="pb-4">It's summary for <strong class="selected-period"></strong><?= isset($_SESSION['non_standard_selected']) ? ' (from '.$_SESSION['start_date'].' to '.$_SESSION['end_date'].' <button type="button" class="btn btn-primary close change-range">change</button>)' : '' ?>:</h2>
+              <h2 class="pb-4">It's summary for <strong class="selected-period"></strong><?php if (isset($_SESSION['non_standard_selected'])): ?>
+              (from <?= e($_SESSION['start_date']) ?>
+              to <?= e($_SESSION['end_date']) ?>
+
+              <button type="button" class="btn btn-primary close change-range"> change </button>)
+              <?php endif; ?>:</h2>
+
+<?php if (isset($errors['date'])): ?>
+              <p class="text-danger" role="alert">
+              <?= e($errors['date'][0]) ?>
+              </p>
+<?php endif; ?>
+
 <?php
 
              if(isset($_SESSION['non_standard_selected'])) {

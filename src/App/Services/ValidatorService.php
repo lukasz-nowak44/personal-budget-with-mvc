@@ -47,7 +47,7 @@ class ValidatorService {
   public function validateTransaction(array $formData)
   {
     $this->validator->validate($formData, [
-      'amount' => ['number', 'amountRange:999999.99', 'required'],
+      'amount' => ['required', 'amountRange:999999.99'],
       'date' => ['required', 'date:Y-m-d', 'dateRange:2020-01-01'],
       'comment' => ['lengthMax:255']
     ]);
